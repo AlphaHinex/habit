@@ -4786,4 +4786,10 @@ good（形容词 好的） — well（副词 好地）
 
 [月考听力检测（8上 沪教）.mp3](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261127/月考听力检测（8上_沪教）.mp3)
 
+# 2026年12月1日 17:42 Tuesday
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261201/20261201174212_e07c7aed.jpg)
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261201/20261201174212_005e3a6f.jpg)
+
 # Latest
