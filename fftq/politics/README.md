@@ -526,4 +526,8 @@
 
 [道法第十课电子笔记及思维导图.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261127/道法第十课电子笔记及思维导图-1.pdf)
 
+# 2026年12月8日 17:33 Tuesday
+
+[道法第十一课笔记及思维导图.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261208/道法第十一课笔记及思维导图.pdf)
+
 # Latest
