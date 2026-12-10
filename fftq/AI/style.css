@@ -175,6 +175,9 @@ body {
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
+.preview.hidden {
+  display: none;
+}
 .preview img {
   width: 48px;
   height: 48px;
