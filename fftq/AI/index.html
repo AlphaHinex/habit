@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AI 对话</title>
+<link rel="stylesheet" href="style.css">
+<!-- Markdown 渲染与代码高亮（浏览器 / WebView 均可用） -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<!-- highlight.js 代码主题 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<!-- 数学公式渲染（KaTeX） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <span id="title">AI 对话</span>
+    <div class="top-actions">
+      <button id="btn-new-session" class="icon-btn" title="新建会话">新建</button>
+      <button id="btn-history" class="icon-btn" title="历史会话">历史</button>
+      <button id="btn-settings" class="icon-btn" title="设置">设置</button>
+    </div>
+  </header>
+
+  <main id="messages" class="messages"></main>
+
+  <div id="preview" class="preview hidden"></div>
+
+  <footer id="composer" class="composer">
+    <!-- 仅摄像头拍照：无文件选择 / 拖拽 / 粘贴入口 -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+    <button id="btn-camera" class="icon-btn" title="拍照">拍照</button>
+    <textarea id="input" rows="1" placeholder="输入消息..."></textarea>
+    <button id="btn-send" class="send-btn" title="发送">发送</button>
+  </footer>
+
+  <div id="status" class="status hidden"></div>
+</div>
+
+<!-- 设置面板 -->
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>设置</h2>
+      <button id="btn-settings-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>AI Endpoint（OpenAI 兼容）
+        <input type="text" id="cfg-endpoint" placeholder="https://api.openai.com/v1/chat/completions">
+      </label>
+      <label>API Key
+        <input type="password" id="cfg-apikey" placeholder="sk-...">
+      </label>
+      <label>Model
+        <input type="text" id="cfg-model" placeholder="gpt-4o-mini">
+      </label>
+      <label>System Prompt
+        <textarea id="cfg-system" rows="2" placeholder="You are a helpful assistant."></textarea>
+      </label>
+      <div class="row">
+        <label>Temperature <input type="number" id="cfg-temperature" step="0.1" min="0" max="2"></label>
+        <label>Max Tokens <input type="number" id="cfg-maxtokens" step="1" min="1"></label>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="cfg-streaming"> 启用流式输出
+      </label>
+      <label>上下文轮次 <input type="number" id="cfg-context" step="1" min="0"></label>
+      <p class="hint">API Key 保存在本机浏览器存储中，请勿在公共设备使用。</p>
+      <button id="btn-save-settings" class="primary-btn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 历史会话面板（只读浏览 + 切换，无删除入口） -->
+<div id="history-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>会话历史</h2>
+      <button id="btn-history-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="history-actions">
+        <button id="btn-export-md" class="secondary-btn">导出 Markdown</button>
+        <button id="btn-export-images" class="secondary-btn">导出图片（ZIP）</button>
+      </div>
+      <p class="hint">输入 <code>/cleanup</code> 发送，可清理 7 天前的会话。</p>
+      <ul id="history-list" class="history-list"></ul>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
