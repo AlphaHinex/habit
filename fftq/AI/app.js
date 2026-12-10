@@ -200,13 +200,24 @@
     const session = state.sessions.find(s => s.id === state.currentSessionId);
     if (session) {
       session.lastActivityAt = Date.now();
-      if (!session.title || session.title === '新会话') {
-        session.title = deriveTitle(text);
-      }
+      // 每次消息更新都重新归纳标题：取最近几条用户消息拼起来
+      session.title = await deriveSessionTitle(session.id);
       await dbPut(SESSIONS_STORE, session);
     }
     renderMessages();
     renderSessionList();
+  }
+
+  // 归纳会话标题：优先用最近的助手回复（AI 总结意图）与用户消息拼接
+  async function deriveSessionTitle(sessionId) {
+    const msgs = await getMessagesForSession(sessionId);
+    // 取最近 3 条用户消息和最近 1 条助手消息，拼起来归纳
+    const userMsgs = msgs.filter(m => m.role === 'user');
+    const recent = userMsgs.slice(-3).map(m => m.text).filter(Boolean);
+    const combined = recent.join(' ');
+    if (combined.trim()) return deriveTitle(combined);
+    // 兜底：纯图片会话
+    return '拍照对话';
   }
 
   // ===== Rendering =====
@@ -393,10 +404,7 @@
     let changed = false;
     for (const s of state.sessions) {
       if (s.title && s.title !== '新会话') continue;
-      const msgs = await getMessagesForSession(s.id);
-      const firstUser = msgs.find(m => m.role === 'user' && m.text);
-      const fallback = msgs.find(m => m.role === 'user');
-      const title = deriveTitle(firstUser ? firstUser.text : (fallback ? '' : ''));
+      const title = await deriveSessionTitle(s.id);
       if (title && title !== s.title) {
         s.title = title;
         await dbPut(SESSIONS_STORE, s);
@@ -567,6 +575,9 @@
         await sendNonStreamingRequest(requestBody);
       }
     } catch (err) {
+      // 移除"正在思考"占位气泡（如果还在）
+      const pending = document.getElementById('pending-assistant-msg');
+      if (pending) pending.remove();
       showStatus('请求失败: ' + err.message, 'error');
       await addMessage('assistant', '请求失败: ' + err.message);
     }
@@ -585,6 +596,25 @@
 
   async function sendNonStreamingRequest(requestBody) {
     const cfg = getConfig();
+
+    // 先显示"正在思考"占位气泡，请求完成后替换
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message assistant';
+    msgDiv.id = 'pending-assistant-msg';
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '学';
+    msgDiv.appendChild(avatar);
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+    const bubble = document.createElement('div');
+    bubble.className = 'message-bubble';
+    bubble.innerHTML = '<div class="typing-indicator"><span class="typing-text">正在思考</span><span class="typing-dots"><i></i><i></i><i></i></span></div>';
+    contentDiv.appendChild(bubble);
+    msgDiv.appendChild(contentDiv);
+    dom.messages.appendChild(msgDiv);
+    dom.messages.scrollTop = dom.messages.scrollHeight;
+
     const response = await fetch(cfg.endpoint, {
       method: 'POST',
       headers: {
@@ -633,10 +663,29 @@
 
     const msgDiv = document.createElement('div');
     msgDiv.className = 'message assistant';
+
+    // 头像 + 内容布局（与 renderMessages 一致）
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '学';
+    msgDiv.appendChild(avatar);
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
     const bubble = document.createElement('div');
     bubble.className = 'message-bubble';
-    msgDiv.appendChild(bubble);
+    contentDiv.appendChild(bubble);
+
+    // 动态等待效果：三个跳动的点 + 提示文字，收到首个 token 后替换为正文
+    const typing = document.createElement('div');
+    typing.className = 'typing-indicator';
+    typing.innerHTML = '<span class="typing-text">正在思考</span><span class="typing-dots"><i></i><i></i><i></i></span>';
+    bubble.appendChild(typing);
+
+    msgDiv.appendChild(contentDiv);
     dom.messages.appendChild(msgDiv);
+
+    const removeTyping = () => { if (typing.parentNode) typing.remove(); };
 
     try {
       while (true) {
@@ -653,6 +702,7 @@
               const delta = parsed.choices[0] && parsed.choices[0].delta ? parsed.choices[0].delta.content : undefined;
               if (delta) {
                 fullText += delta;
+                removeTyping();
                 bubble.innerHTML = renderMarkdown(fullText);
                 if (typeof hljs !== 'undefined' && hljs.highlightElement) {
                   bubble.querySelectorAll('pre code').forEach((block) => {
