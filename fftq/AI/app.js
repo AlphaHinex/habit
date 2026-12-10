@@ -10,7 +10,6 @@
   const SESSIONS_STORE = 'sessions';
   const MESSAGES_STORE = 'messages';
   const CONFIG_KEY = 'aiChatConfig';
-  const CLEANUP_COMMAND = '/cleanup';
   const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
   // ===== DOM References =====
@@ -32,10 +31,10 @@
     historyClose: $('#btn-history-close'),
     historyList: $('#history-list'),
     newSessionBtn: $('#btn-new-session'),
+    cleanupBtn: $('#btn-cleanup'),
     historyBtn: $('#btn-history'),
     settingsBtn: $('#btn-settings'),
-    exportMdBtn: $('#btn-export-md'),
-    exportImagesBtn: $('#btn-export-images'),
+    
     cfgEndpoint: $('#cfg-endpoint'),
     cfgApikey: $('#cfg-apikey'),
     cfgModel: $('#cfg-model'),
@@ -44,6 +43,9 @@
     cfgMaxtokens: $('#cfg-maxtokens'),
     cfgStreaming: $('#cfg-streaming'),
     cfgContext: $('#cfg-context'),
+    lightbox: $('#lightbox'),
+    lightboxImg: $('#lightbox-img'),
+    lightboxClose: $('#lightbox-close'),
   };
 
   // ===== State =====
@@ -199,7 +201,7 @@
     if (session) {
       session.lastActivityAt = Date.now();
       if (!session.title || session.title === '新会话') {
-        session.title = (text || '[图片]').slice(0, 20);
+        session.title = deriveTitle(text);
       }
       await dbPut(SESSIONS_STORE, session);
     }
@@ -217,31 +219,58 @@
     for (const msg of state.messages) {
       const div = document.createElement('div');
       div.className = 'message ' + msg.role;
+
+      // 头像
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.textContent = msg.role === 'user' ? '我' : '学';
+      div.appendChild(avatar);
+
+      // 消息内容区
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'message-content';
+
       const bubble = document.createElement('div');
       bubble.className = 'message-bubble';
 
       if (msg.imageUrl) {
         const img = document.createElement('img');
         img.src = msg.imageUrl;
-        img.alt = 'attached image';
+        img.className = 'msg-image';
+        img.alt = '图片';
         img.style.maxWidth = '200px';
         img.style.borderRadius = 'var(--radius)';
-        div.appendChild(img);
+        img.addEventListener('click', () => openLightbox(msg.imageUrl));
+        bubble.appendChild(img);
       }
 
-      if (msg.text) {
+      // 旧数据兼容：[图片] 占位不渲染；新数据 text 为空
+      const displayText = (msg.text === '[图片]') ? '' : (msg.text || '');
+      if (displayText) {
         if (msg.role === 'assistant') {
-          bubble.innerHTML = renderMarkdown(msg.text);
+          bubble.innerHTML = bubble.innerHTML ? bubble.innerHTML + '<br>' : '';
+          const span = document.createElement('span');
+          span.innerHTML = renderMarkdown(displayText);
+          bubble.appendChild(span);
         } else {
-          bubble.textContent = msg.text;
+          const span = document.createElement('span');
+          span.style.display = 'block';
+          span.textContent = displayText;
+          if (bubble.firstChild) {
+            // 已有图片时换行显示文字
+            bubble.appendChild(document.createElement('br'));
+          }
+          bubble.appendChild(span);
         }
-        div.appendChild(bubble);
       }
+
+      contentDiv.appendChild(bubble);
 
       const ts = document.createElement('div');
       ts.className = 'timestamp';
       ts.textContent = new Date(msg.timestamp).toLocaleString('zh-CN');
-      div.appendChild(ts);
+      contentDiv.appendChild(ts);
+      div.appendChild(contentDiv);
 
       dom.messages.appendChild(div);
     }
@@ -342,6 +371,39 @@
         node.parentNode.replaceChild(frag, node);
       }
     }
+  }
+
+  // 从消息内容归纳会话标题
+  function deriveTitle(text) {
+    if (!text) return '拍照对话';
+    // 去掉 Markdown 标记、公式与多余空白，取第一句
+    const cleaned = String(text)
+      .replace(/\$\$?[^$]*\$\$?/g, '')
+      .replace(/[#>*`_~\-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned) return '拍照对话';
+    const firstSentence = cleaned.split(/[。！？!?.\n]/)[0] || cleaned;
+    const t = firstSentence.trim();
+    return t.length > 20 ? t.slice(0, 20) + '…' : t;
+  }
+
+  // 为历史会话补全标题（兼容早期标题为"新会话"的记录）
+  async function backfillSessionTitles() {
+    let changed = false;
+    for (const s of state.sessions) {
+      if (s.title && s.title !== '新会话') continue;
+      const msgs = await getMessagesForSession(s.id);
+      const firstUser = msgs.find(m => m.role === 'user' && m.text);
+      const fallback = msgs.find(m => m.role === 'user');
+      const title = deriveTitle(firstUser ? firstUser.text : (fallback ? '' : ''));
+      if (title && title !== s.title) {
+        s.title = title;
+        await dbPut(SESSIONS_STORE, s);
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   function renderSessionList() {
@@ -446,23 +508,11 @@
     dom.sendBtn.disabled = true;
     dom.input.disabled = true;
 
-    const userText = text || (state.pendingImage ? '[图片]' : '');
+    // 纯图片消息：text 存空字符串，避免 [图片] 占位
+    const userText = text;
     await addMessage('user', userText, state.pendingImage ? state.pendingImage.blob : null, state.pendingImage ? state.pendingImage.dataUrl : null);
 
-    // 清理一周前会话的特殊指令
-    if (text === CLEANUP_COMMAND) {
-      const count = await deleteOldSessions();
-      await addMessage('assistant', '已清理 ' + count + ' 个会话');
-      state.pendingImage = null;
-      dom.preview.classList.add('hidden');
-      dom.input.value = '';
-      state.isSending = false;
-      dom.sendBtn.disabled = false;
-      dom.input.disabled = false;
-      return;
-    }
-
-    // 组装 OpenAI Chat Completions 请求
+      // 组装 OpenAI Chat Completions 请求
     const cfg = getConfig();
     const contextTurns = cfg.contextTurns || 10;
     const recentMessages = state.messages.slice(-contextTurns * 2);
@@ -521,9 +571,13 @@
       await addMessage('assistant', '请求失败: ' + err.message);
     }
 
+    // 8. 发送后清除图片预览
     state.pendingImage = null;
     dom.preview.classList.add('hidden');
+    dom.preview.innerHTML = '';
     dom.input.value = '';
+    // 重置输入框高度
+    dom.input.style.height = 'auto';
     state.isSending = false;
     dom.sendBtn.disabled = false;
     dom.input.disabled = false;
@@ -621,51 +675,6 @@
     await addMessage('assistant', fullText);
   }
 
-  // ===== Export =====
-  async function exportMarkdown() {
-    if (state.messages.length === 0) {
-      showStatus('无可导出内容');
-      return;
-    }
-    let md = '# AI 对话记录\n\n';
-    for (const msg of state.messages) {
-      const role = msg.role === 'user' ? '**用户**' : '**助手**';
-      const time = new Date(msg.timestamp).toLocaleString('zh-CN');
-      md += '**' + role + '** ' + time + '\n\n';
-      if (msg.text) md += msg.text + '\n\n';
-      if (msg.imageUrl) md += '![image](' + msg.imageUrl + ')\n\n';
-    }
-    downloadBlob(new Blob([md], { type: 'text/markdown' }), 'conversation.md');
-    showStatus('Markdown 已导出');
-  }
-
-  async function exportImages() {
-    const imageMsgs = state.messages.filter(m => m.imageBlob);
-    if (imageMsgs.length === 0) {
-      showStatus('无可导出内容');
-      return;
-    }
-    for (const msg of imageMsgs) {
-      const blob = msg.imageBlob;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'image-' + msg.timestamp + '.png';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-    showStatus('图片已导出 ' + imageMsgs.length + ' 张');
-  }
-
-  function downloadBlob(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
   // ===== Status =====
   function showStatus(msg, type) {
     dom.status.textContent = msg;
@@ -697,9 +706,7 @@
     dom.settingsBtn.addEventListener('click', openSettings);
     dom.settingsClose.addEventListener('click', closeSettings);
     dom.settingsSave.addEventListener('click', saveSettings);
-    dom.settingsModal.addEventListener('click', (e) => {
-      if (e.target === dom.settingsModal) closeSettings();
-    });
+    
 
     dom.historyBtn.addEventListener('click', () => {
       renderSessionList();
@@ -718,8 +725,71 @@
       showStatus('新会话已创建');
     });
 
-    dom.exportMdBtn.addEventListener('click', exportMarkdown);
-    dom.exportImagesBtn.addEventListener('click', exportImages);
+    dom.cleanupBtn.addEventListener('click', async () => {
+      const count = await deleteOldSessions();
+      showStatus('已清理 ' + count + ' 个会话');
+    });
+
+    
+  }
+
+  // ===== Lightbox（图片放大查看） =====
+  function openLightbox(src) {
+    dom.lightboxImg.src = src;
+    dom.lightboxImg.style.transform = 'scale(1)';
+    dom.lightbox.classList.remove('hidden');
+  }
+
+  function closeLightbox() {
+    dom.lightbox.classList.add('hidden');
+    dom.lightboxImg.src = '';
+    dom.lightboxImg.style.transform = '';
+  }
+
+  function setupLightboxEvents() {
+    dom.lightbox.addEventListener('click', (e) => {
+      if (e.target === dom.lightbox || e.target === dom.lightboxImg) {
+        closeLightbox();
+      }
+    });
+    dom.lightboxClose.addEventListener('click', closeLightbox);
+    dom.lightbox.addEventListener('dblclick', () => {
+      const s = dom.lightboxImg.style.transform;
+      dom.lightboxImg.style.transform = (s === 'scale(2)' || s === 'scale(3)') ? 'scale(1)' : 'scale(2)';
+    });
+    // 双指缩放（touch）
+    let lastDist = 0;
+    dom.lightbox.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        lastDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+      }
+    }, { passive: true });
+    dom.lightbox.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const scale = lastDist ? dist / lastDist : 1;
+        const current = parseFloat(dom.lightboxImg.style.transform.replace(/[^0-9.]/g, '') || 1);
+        const newScale = Math.min(5, Math.max(0.5, current * scale));
+        dom.lightboxImg.style.transform = 'scale(' + newScale + ')';
+        lastDist = dist;
+      }
+    }, { passive: false });
+
+    // 滚轮缩放（桌面）
+    dom.lightbox.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const current = parseFloat(dom.lightboxImg.style.transform.replace(/[^0-9.]/g, '') || 1);
+      const delta = e.deltaY < 0 ? 1.15 : 0.87;
+      const newScale = Math.min(5, Math.max(0.5, current * delta));
+      dom.lightboxImg.style.transform = 'scale(' + newScale + ')';
+    }, { passive: false });
   }
 
   // ===== Initialization =====
@@ -727,6 +797,7 @@
     loadConfig();
     await ensureDB();
     state.sessions = await dbGetAll(SESSIONS_STORE);
+    await backfillSessionTitles();
     if (state.sessions.length > 0) {
       state.sessions.sort((a, b) => b.lastActivityAt - a.lastActivityAt);
       await switchSession(state.sessions[0].id);
@@ -734,6 +805,13 @@
       await createSession();
     }
     setupEvents();
+    setupLightboxEvents();
+    // 输入框自适应高度
+    const inputEl = dom.input;
+    inputEl.addEventListener('input', () => {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+    });
     showStatus('就绪');
   }
 

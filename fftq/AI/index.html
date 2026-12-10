@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AI 对话</title>
+<title>学习搭子</title>
 <link rel="stylesheet" href="style.css">
 <!-- Markdown 渲染与代码高亮（浏览器 / WebView 均可用） -->
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -17,7 +17,7 @@
 <body>
 <div id="app">
   <header id="topbar">
-    <span id="title">AI 对话</span>
+    <span id="title">学习搭子</span>
     <div class="top-actions">
       <button id="btn-new-session" class="icon-btn" title="新建会话">新建</button>
       <button id="btn-history" class="icon-btn" title="历史会话">历史</button>
@@ -83,13 +83,18 @@
     </div>
     <div class="modal-body">
       <div class="history-actions">
-        <button id="btn-export-md" class="secondary-btn">导出 Markdown</button>
-        <button id="btn-export-images" class="secondary-btn">导出图片（ZIP）</button>
+        <button id="btn-cleanup" class="secondary-btn danger-btn">清理 7 天前会话</button>
       </div>
-      <p class="hint">输入 <code>/cleanup</code> 发送，可清理 7 天前的会话。</p>
       <ul id="history-list" class="history-list"></ul>
     </div>
   </div>
+</div>
+
+<!-- 图片放大查看 -->
+<div id="lightbox" class="lightbox hidden">
+  <img id="lightbox-img" src="" alt="放大查看">
+  <button id="lightbox-close" class="lightbox-close" title="关闭">✕</button>
+  <div class="lightbox-hint">双击重置缩放 · 支持双指缩放</div>
 </div>
 
 <script src="app.js"></script>
