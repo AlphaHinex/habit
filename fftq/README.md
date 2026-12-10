@@ -1,3 +1,4 @@
+- [学习搭子](./AI)
 - [最新通知](./notification)
 - [课程表](#schedule)
 - [数学](./math/)、[语文](./chinese/)、[英语](./english/)
