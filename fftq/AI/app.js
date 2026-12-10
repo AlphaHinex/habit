@@ -211,12 +211,13 @@
   // 归纳会话标题：优先用最近的助手回复（AI 总结意图）与用户消息拼接
   async function deriveSessionTitle(sessionId) {
     const msgs = await getMessagesForSession(sessionId);
-    // 取最近 3 条用户消息和最近 1 条助手消息，拼起来归纳
     const userMsgs = msgs.filter(m => m.role === 'user');
-    const recent = userMsgs.slice(-3).map(m => m.text).filter(Boolean);
-    const combined = recent.join(' ');
+    const asstMsgs = msgs.filter(m => m.role === 'assistant');
+    // 优先用最近的 AI 回复（它总结了会话意图），再用用户消息补充
+    const userRecent = userMsgs.slice(-5).map(m => m.text).filter(Boolean);
+    const asstRecent = asstMsgs.slice(-2).map(m => m.text).filter(Boolean);
+    const combined = asstRecent.concat(userRecent).join(' ');
     if (combined.trim()) return deriveTitle(combined);
-    // 兜底：纯图片会话
     return '拍照对话';
   }
 
@@ -289,7 +290,7 @@
     dom.messages.querySelectorAll('.message.assistant .message-bubble').forEach((b) => {
       renderMath(b);
     });
-    dom.messages.scrollTop = dom.messages.scrollHeight;
+    scrollToBottom();
   }
 
   function renderMarkdown(text) {
@@ -384,14 +385,23 @@
     }
   }
 
-  // 从消息内容归纳会话标题
+  // 从消息内容归纳会话标题（改进版：去填充词 + 关键词提取）
   function deriveTitle(text) {
     if (!text) return '拍照对话';
-    // 去掉 Markdown 标记、公式与多余空白，取第一句
-    const cleaned = String(text)
+    // 去掉 Markdown 标记、公式、代码块、链接
+    let cleaned = String(text)
       .replace(/\$\$?[^$]*\$\$?/g, '')
-      .replace(/[#>*`_~\-]/g, ' ')
+      .replace(/\`\`\`[\s\S]*?\`\`\`/g, '')
+      .replace(/\`[^\`]*\`/g, '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[#>*~\-]/g, ' ')
       .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned) return '拍照对话';
+    // 去掉开头的填充词
+    cleaned = cleaned
+      .replace(/^(?:帮我|请问|你好|我想|我想问|可以|麻烦|老师|学霸|学习搭子)[，,。！？!?.\s]*/i, '')
       .trim();
     if (!cleaned) return '拍照对话';
     const firstSentence = cleaned.split(/[。！？!?.\n]/)[0] || cleaned;
@@ -416,7 +426,9 @@
 
   function renderSessionList() {
     dom.historyList.innerHTML = '';
-    for (const s of state.sessions) {
+    // 按最后活跃时间倒序（最新的在最上面）
+    const sorted = [...state.sessions].sort((a, b) => (b.lastActivityAt || 0) - (a.lastActivityAt || 0));
+    for (const s of sorted) {
       const li = document.createElement('li');
       li.className = s.id === state.currentSessionId ? 'active' : '';
       li.innerHTML = '<div class="session-title">' + escapeHtml(s.title) + '</div>' +
@@ -518,7 +530,18 @@
 
     // 纯图片消息：text 存空字符串，避免 [图片] 占位
     const userText = text;
-    await addMessage('user', userText, state.pendingImage ? state.pendingImage.blob : null, state.pendingImage ? state.pendingImage.dataUrl : null);
+    const imageBlobSnapshot = state.pendingImage ? state.pendingImage.blob : null;
+    const imageUrlSnapshot = state.pendingImage ? state.pendingImage.dataUrl : null;
+
+    // 立即清空输入框与图片预览，不等 AI 响应
+    state.pendingImage = null;
+    dom.input.value = '';
+    dom.input.style.height = 'auto';
+    dom.preview.classList.add('hidden');
+    dom.preview.innerHTML = '';
+
+    await addMessage('user', userText, imageBlobSnapshot, imageUrlSnapshot);
+    scrollToBottom();
 
       // 组装 OpenAI Chat Completions 请求
     const cfg = getConfig();
@@ -529,6 +552,10 @@
     if (cfg.system) {
       apiMessages.push({ role: 'system', content: cfg.system });
     }
+    // 隐藏系统提示：附加当前时间戳，让模型能感知时间
+    const now = new Date();
+    const tsStr = now.toLocaleString('zh-CN', { hour12: false });
+    apiMessages.push({ role: 'system', content: '当前时间：' + tsStr });
 
     for (const msg of recentMessages) {
       if (msg.role === 'user') {
@@ -552,8 +579,8 @@
     if (text) {
       currentContentParts.push({ type: 'text', text: text });
     }
-    if (state.pendingImage) {
-      currentContentParts.push({ type: 'image_url', image_url: { url: state.pendingImage.dataUrl } });
+    if (imageUrlSnapshot) {
+      currentContentParts.push({ type: 'image_url', image_url: { url: imageUrlSnapshot } });
     }
     if (currentContentParts.length === 0) {
       currentContentParts.push({ type: 'text', text: '' });
@@ -569,7 +596,7 @@
     if (cfg.maxTokens !== undefined) requestBody.max_tokens = cfg.maxTokens;
 
     try {
-      if (cfg.streaming) {
+      if (requestBody.stream) {
         await sendStreamingRequest(requestBody);
       } else {
         await sendNonStreamingRequest(requestBody);
@@ -582,13 +609,6 @@
       await addMessage('assistant', '请求失败: ' + err.message);
     }
 
-    // 8. 发送后清除图片预览
-    state.pendingImage = null;
-    dom.preview.classList.add('hidden');
-    dom.preview.innerHTML = '';
-    dom.input.value = '';
-    // 重置输入框高度
-    dom.input.style.height = 'auto';
     state.isSending = false;
     dom.sendBtn.disabled = false;
     dom.input.disabled = false;
@@ -613,7 +633,7 @@
     contentDiv.appendChild(bubble);
     msgDiv.appendChild(contentDiv);
     dom.messages.appendChild(msgDiv);
-    dom.messages.scrollTop = dom.messages.scrollHeight;
+    scrollToBottom();
 
     const response = await fetch(cfg.endpoint, {
       method: 'POST',
@@ -684,6 +704,7 @@
 
     msgDiv.appendChild(contentDiv);
     dom.messages.appendChild(msgDiv);
+    scrollToBottom();
 
     const removeTyping = () => { if (typing.parentNode) typing.remove(); };
 
@@ -710,7 +731,7 @@
                   });
                 }
                 if (typeof renderMath === 'function') renderMath(bubble);
-                dom.messages.scrollTop = dom.messages.scrollHeight;
+                scrollToBottom();
               }
             } catch (e) {
               // 跳过无法解析的行
@@ -723,6 +744,10 @@
     }
 
     await addMessage('assistant', fullText);
+  }
+
+  function scrollToBottom() {
+    dom.messages.scrollTop = dom.messages.scrollHeight;
   }
 
   // ===== Status =====
