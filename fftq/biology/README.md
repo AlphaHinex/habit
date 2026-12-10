@@ -152,4 +152,8 @@
 
 [16.3内分泌系统的调节.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261210/16.3内分泌系统的调节.pdf)
 
+# 2026年12月10日 13:38 Thursday
+
+[16.4青春期发育.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261210/16.4青春期发育.pdf)
+
 # Latest
