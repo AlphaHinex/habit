@@ -120,4 +120,8 @@
 
 [13.1 血液 血管与心脏.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261210/13.1_血液_血管与心脏.pdf)
 
+# 2026年12月10日 13:37 Thursday
+
+[13.2血液循环.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261210/13.2血液循环.pdf)
+
 # Latest
