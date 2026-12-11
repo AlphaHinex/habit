@@ -1,3 +1,7 @@
+## 2026年12月11日 16:14 Friday
+
+[八上道法第十二课笔记及思维导图.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261211/八上道法第十二课笔记及思维导图.pdf)
+
 ## 2026年12月11日 16:12 Friday
 
 [26-27八上期末复习答案.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261211/26-27八上期末复习答案.docx)
