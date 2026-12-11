@@ -3099,4 +3099,10 @@ v = s/t
 
 [43中学八上第12次物理限时作业反馈练习B卷+带答案(1).docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261210/43中学八上第12次物理限时作业反馈练习B卷+带答案(1)-1.docx)
 
+# 2026年12月11日 16:12 Friday
+
+新发的物理期末复习练习册答案，请家长们及时下载保存
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261211/20261211161234_5dd17ba6.jpg)
+
 # Latest
