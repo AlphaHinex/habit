@@ -1,3 +1,7 @@
+## 2026年12月15日 17:37 Tuesday
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261215/20261215173715_eb043ef4.jpg)
+
 ## 2026年12月15日 17:36 Tuesday
 
 [文学常识梳理答案.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261215/文学常识梳理答案.pdf)
