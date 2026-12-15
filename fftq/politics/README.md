@@ -534,4 +534,8 @@
 
 [八上道法第十二课笔记及思维导图.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261211/八上道法第十二课笔记及思维导图.pdf)
 
+# 2026年12月15日 17:37 Tuesday
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261215/20261215173715_eb043ef4.jpg)
+
 # Latest
