@@ -4955,4 +4955,8 @@ A总体论述__，BC分别论述__、__，ABC是总分关系，不能颠倒
 
 ![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261211/20261211161148_22b21b43.jpg)
 
+# 2026年12月15日 17:36 Tuesday
+
+[八上记叙文阅读知识点答案.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261215/八上记叙文阅读知识点答案.pdf)
+
 # Latest
