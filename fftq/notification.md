@@ -1,5 +1,9 @@
 ## 2026年12月15日 17:36 Tuesday
 
+[八上记叙文阅读知识点答案.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261215/八上记叙文阅读知识点答案.pdf)
+
+## 2026年12月15日 17:36 Tuesday
+
 [26-27八上期末复习答案.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261215/26-27八上期末复习答案.pdf)
 
 ## 2026年12月15日 17:36 Tuesday
