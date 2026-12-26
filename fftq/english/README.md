@@ -4922,4 +4922,10 @@ good（形容词 好的） — well（副词 好地）
 
 [习题(2).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/习题(2)-1.pdf)
 
+# 2026年12月26日 10:02 Saturday
+
+```
+2单元笔记
+```
+
 # Latest
