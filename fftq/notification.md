@@ -1,5 +1,9 @@
 ## 2026年12月26日 09:53 Saturday
 
+[习题(2).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/习题(2).pdf)
+
+## 2026年12月26日 09:53 Saturday
+
 [八上  课后活动1 答案.pptx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八上__课后活动1_答案.pptx)
 
 ## 2026年12月26日 09:52 Saturday
