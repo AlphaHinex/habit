@@ -4906,4 +4906,8 @@ good（形容词 好的） — well（副词 好地）
 英语一单元笔记
 ```
 
+# 2026年12月26日 10:02 Saturday
+
+[八年级听力（6）卷.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年级听力（6）卷-1.docx)
+
 # Latest
