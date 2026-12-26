@@ -1,3 +1,7 @@
+## 2026年12月26日 10:00 Saturday
+
+[2026秋季八年级上册历史人教版电子课本教材1(1)(1).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/2026秋季八年级上册历史人教版电子课本教材1(1)(1)-1.pdf)
+
 ## 2026年12月26日 09:56 Saturday
 
 [14.2026年12月秋季第14期-名师在线初中学案.zip](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/14.2026年12月秋季第14期-名师在线初中学案.zip)
