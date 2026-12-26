@@ -1,3 +1,7 @@
+## 2026年12月26日 09:54 Saturday
+
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261226/20261226095407_67775c1d.jpg)
+
 ## 2026年12月26日 09:53 Saturday
 
 [43中学八上第14次物理限时作业反馈练习B卷带答案.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/43中学八上第14次物理限时作业反馈练习B卷带答案.docx)
