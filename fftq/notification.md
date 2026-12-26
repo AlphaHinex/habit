@@ -1,5 +1,9 @@
 ## 2026年12月26日 10:02 Saturday
 
+![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261226/20261226100240_f89c49ab.jpg)
+
+## 2026年12月26日 10:02 Saturday
+
 ```
 2单元笔记
 ```
