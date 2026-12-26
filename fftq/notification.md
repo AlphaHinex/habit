@@ -1,5 +1,9 @@
 ## 2026年12月26日 10:02 Saturday
 
+[习题(2).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/习题(2)-1.pdf)
+
+## 2026年12月26日 10:02 Saturday
+
 [八年级听力（6）卷.mp3](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年级听力（6）卷-1.mp3)
 
 ## 2026年12月26日 10:02 Saturday
