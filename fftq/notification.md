@@ -1,5 +1,9 @@
 ## 2026年12月26日 10:01 Saturday
 
+[14.2026年12月秋季第14期-名师在线初中学案.zip](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/14.2026年12月秋季第14期-名师在线初中学案-1.zip)
+
+## 2026年12月26日 10:01 Saturday
+
 ```
 通知:现将2026年秋季学期“名师在线”公益活动第十四期学案转发给各初中。请认真做好宣传动员，组织学校七年级、八年级、九年级学生收看。同时将第十四期课件链接发给大家:通过网盘分享的文件：14.2026年12月秋季第14期-名师在线初中课件.zip
 链接: https://pan.baidu.com/s/1jgNCvDPD0_hLLUTUraGozA?pwd=4321 提取码: 4321
