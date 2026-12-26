@@ -1,3 +1,3 @@
-# 2026年12月17日 17:41 Thursday
+# 2026年12月26日 09:49 Saturday
 
-![](https://gh-proxy.com/https://github.com/alphahinex/habit/blob/master/fftq/res/20261217/20261217174142_64b6c27a.jpg)
+[习题(1)(1).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/习题(1)(1).pdf)
