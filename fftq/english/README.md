@@ -4946,4 +4946,8 @@ good（形容词 好的） — well（副词 好地）
 
 [八年级听力（7） 答案.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年级听力（7）_答案-1.docx)
 
+# 2026年12月26日 10:03 Saturday
+
+[八年级听力（7）卷.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年级听力（7）卷-1.docx)
+
 # Latest
