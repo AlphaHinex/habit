@@ -1,5 +1,9 @@
 ## 2026年12月26日 09:54 Saturday
 
+[八年听力音频.mp3](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年听力音频.mp3)
+
+## 2026年12月26日 09:54 Saturday
+
 [八年级听力（7） 答案.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八年级听力（7）_答案.docx)
 
 ## 2026年12月26日 09:54 Saturday
