@@ -3119,4 +3119,8 @@ v = s/t
 
 [26-27八上期末复习答案.pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261215/26-27八上期末复习答案.pdf)
 
+# 2026年12月26日 09:51 Saturday
+
+[43中学八上第13次物理限时作业反馈练习B卷.docx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/43中学八上第13次物理限时作业反馈练习B卷.docx)
+
 # Latest
