@@ -1,5 +1,11 @@
 ## 2026年12月26日 10:00 Saturday
 
+```
+请同学们在1月5日前，借鉴以上两个材料，整理八上历史教材
+```
+
+## 2026年12月26日 10:00 Saturday
+
 [2026秋季八年级上册历史人教版电子课本教材1(1)(1).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/2026秋季八年级上册历史人教版电子课本教材1(1)(1)-1.pdf)
 
 ## 2026年12月26日 09:56 Saturday
