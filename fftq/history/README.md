@@ -400,4 +400,8 @@
 请同学们在1月5日前，借鉴以上两个材料，整理八上历史教材
 ```
 
+# 2026年12月26日 09:53 Saturday
+
+[八上  课后活动1 答案.pptx](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/八上__课后活动1_答案.pptx)
+
 # Latest
