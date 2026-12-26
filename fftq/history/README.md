@@ -390,4 +390,8 @@
 
 ![](https://gh-proxy.com/https://github.com/AlphaHinex/habit/blob/master/fftq/res/20260616/1781611227.jpg)
 
+# 2026年12月26日 09:52 Saturday
+
+[2026秋季八年级上册历史人教版电子课本教材1(1)(1).pdf](https://alphahinex.github.io/habit/pdfjs-5.4.624-legacy-dist/web/viewer.html?file=https://alphahinex.github.io/habit/fftq/res/20261226/2026秋季八年级上册历史人教版电子课本教材1(1)(1).pdf)
+
 # Latest
